@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}Entrar · NSP{% endblock %}{% block content %}
+<div class="login-layout">
+<section class="login-story">
+  <div class="brand light">{% include 'includes/brand.html' %}</div>
+  <div><h1>Reserve. <br>Retire. <br>Pronto.</h1><p>Os equipamentos que você precisa, com uma agenda simples de consultar.</p></div>
+  <div class="login-palette" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+</section>
+<section class="login-card"><span class="eyebrow">NSP EQUIPAMENTOS</span><h2>Acesse sua conta</h2><p class="muted">{% if demo_mode %}Use uma conta de teste para conhecer a aplicação.{% else %}Use seu login e senha do computador.{% endif %}</p>
+{% if error %}<div class="message error" role="alert">{{ error }}</div>{% endif %}
+<form method="post">{% csrf_token %}
+{% if demo_mode %}
+<button class="button full" name="demo_account" value="usuario">Entrar como usuário fictício <span>→</span></button>
+<button class="button secondary full" name="demo_account" value="administrador">Entrar como TI fictícia <span>→</span></button>
+<p class="help">Ambiente demonstrativo, sem acesso ao AD e sem envio de mensagens reais.</p>
+{% else %}
+<label for="username">Login corporativo</label><input id="username" name="username" autocomplete="username" maxlength="100" required autofocus>
+<label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button class="button full">Entrar <span>→</span></button>
+{% endif %}</form>
+<div class="login-support">Precisa de ajuda? Fale com a equipe de TI.</div>
+</section></div>{% endblock %}
+{% block footer %}<footer class="page-footer"><div class="page-footer-inner"><span>Hospital Exemplo</span><span>Tecnologia da Informação</span></div></footer>{% endblock %}

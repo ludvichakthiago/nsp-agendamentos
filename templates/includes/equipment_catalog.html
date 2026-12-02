@@ -1,0 +1,30 @@
+<section class="equipment-grid" aria-label="Equipamentos">
+{% for item in equipment %}
+<article class="equipment-card {% if item.status == 'active' %}equipment-clickable{% endif %}">
+  {% if item.status == 'active' %}<a class="equipment-card-link" href="{% url 'reservation_create' %}?equipment={{ item.pk }}" aria-label="Reservar {{ item.name }}"></a>{% endif %}
+  {% include 'includes/equipment_art.html' %}
+  <div class="equipment-info">
+    <span class="equipment-category">{{ item.category }}</span>
+    <h3>{{ item.name }}</h3>
+    <p>Patrimônio <strong>{{ item.asset_tag }}</strong></p>
+    <div class="equipment-bottom">
+      <span class="badge equipment-live-status status-{{ item.live_status }}">{{ item.live_label }}</span>
+      <a class="equipment-agenda" href="{% url 'calendar' %}?equipment={{ item.pk }}" aria-label="Consultar agenda de {{ item.name }}">Agenda ↗</a>
+    </div>
+    <p class="equipment-status-note">
+      {% if item.live_overdue %}<span class="equipment-overdue">Devolução em atraso. Aguardando a TI.</span>
+      {% elif item.available_at %}Disponibilidade prevista: <strong><time datetime="{{ item.available_at|date:'c' }}">{{ item.available_at|date:'d/m/Y · H:i' }}</time></strong>
+      {% elif item.live_status == 'in-use' %}Disponibilidade a confirmar com a TI.
+      {% elif item.live_status == 'ready' %}Reserva no período atual.
+      {% elif item.live_status == 'maintenance' %}Liberação a confirmar com a TI.
+      {% elif item.live_status == 'available' %}Livre neste momento.
+      {% else %}Consulte a equipe de TI.{% endif %}
+    </p>
+    {% if item.status == 'active' %}
+    <span class="button equipment-reserve" aria-hidden="true">Reservar <span>→</span></span>
+    {% else %}<p class="equipment-unavailable">Indisponível para novas reservas</p>{% endif %}
+  </div>
+</article>
+{% empty %}<div class="empty">Nenhum equipamento cadastrado.</div>{% endfor %}
+</section>
+<p class="equipment-status-help">A previsão depende da devolução e conferência pela TI. Consulte a agenda para reservar.</p>

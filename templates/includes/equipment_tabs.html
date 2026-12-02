@@ -1,0 +1,4 @@
+<nav class="section-tabs" aria-label="Gestão de equipamentos">
+<a href="{% url 'equipment_list' %}" {% if request.resolver_match.url_name == 'equipment_list' %}aria-current="page"{% endif %}>Catálogo</a>
+<a href="{% url 'maintenance' %}" {% if request.resolver_match.url_name == 'maintenance' %}aria-current="page"{% endif %}>Manutenção</a>
+</nav>

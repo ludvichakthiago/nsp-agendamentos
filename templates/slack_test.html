@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Teste do Slack · NSP{% endblock %}
+{% block content %}{% include 'includes/communications_tabs.html' %}
+<div class="page-heading"><div><span class="eyebrow">ADMINISTRAÇÃO · TI</span><h1>Teste do Slack</h1><p>Envie uma mensagem manual para conferir a integração com o canal da TI.</p></div></div>
+<section class="panel form-panel narrow">
+{% if slack_ready %}<div class="environment">O envio está habilitado. Ao confirmar, uma mensagem real será enviada ao canal configurado no servidor.</div>{% else %}<div class="message error">Envio indisponível. Confira a configuração do Slack e a habilitação de envios externos no servidor.</div>{% endif %}
+<p>A mensagem receberá a identificação “TESTE MANUAL · HNSP” e seu nome. Não inclua senhas, tokens ou dados sensíveis. É permitido um teste por minuto.</p>
+<form method="post">{% csrf_token %}{{ form.as_div }}<button class="button" type="submit" {% if not slack_ready %}disabled{% endif %}>Enviar teste ao Slack</button></form>
+<p>O resultado ficará no histórico de alterações. Este teste é enviado diretamente, sem criar reserva e sem reenvio automático.</p>
+</section>
+{% endblock %}

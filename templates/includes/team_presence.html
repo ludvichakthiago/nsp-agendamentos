@@ -1,0 +1,8 @@
+<section class="team-presence" aria-label="Presença da equipe de TI" data-team-presence data-endpoint="{% url 'team_presence' %}">
+<h2>EQUIPE DE TI</h2>
+<ul>{% for member in ti_roster %}<li data-member="{{ member.username }}"><button type="button" class="team-member" aria-label="Ver perfil de {{ member.name }}" aria-haspopup="dialog">
+<span class="team-avatar"><img {% if member.photo %}src="{{ member.photo }}"{% else %}hidden{% endif %} alt="" width="30" height="30"><span class="team-initial" {% if member.photo %}hidden{% endif %}>{{ member.name|first|upper }}</span><span class="presence-dot {% if member.online %}online{% endif %}" aria-hidden="true"></span></span>
+<div><strong class="team-name" title="{{ member.username }}">{{ member.name }}</strong><small class="team-status">{% if member.online %}Online{% else %}Offline{% endif %}</small></div>
+</button></li>{% endfor %}</ul>
+{{ ti_roster|json_script:'team-roster-data' }}
+</section>

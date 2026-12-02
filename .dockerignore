@@ -1,0 +1,10 @@
+.venv
+.tools
+.git
+.env
+*.sqlite3
+__pycache__
+.pytest_cache
+test-results
+backups
+deploy/tls

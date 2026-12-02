@@ -1,0 +1,45 @@
+{% extends 'base.html' %}{% load static %}{% block head %}<script src="{% static 'accessories.js' %}?v={{ asset_version }}" defer></script>{% endblock %}{% block content %}
+<div class="booking-page"><a class="back-link equipment-back-button" href="{% url 'dashboard' %}"><span class="equipment-back-icon" aria-hidden="true">←</span><span>Voltar aos equipamentos</span></a>
+<div class="page-heading"><div><span class="eyebrow">NSP Agendamento</span><h1>{% if editing %}Editar reserva{% elif preview %}Está tudo certo?{% else %}Nova reserva{% endif %}</h1><p>{% if preview %}Confira os horários e confirme sua reserva.{% else %}Informe quando vai retirar e devolver o equipamento.{% endif %}</p></div></div>
+<ol class="steps"><li class="{% if not preview %}current{% endif %}"><span>1</span> Preencher</li><li class="{% if preview %}current{% endif %}"><span>2</span> Confirmar</li></ol>
+<section class="panel form-panel reservation-editor">
+{% if preview %}
+<h2>Confira sua reserva</h2>
+<dl class="detail-grid"><div class="span-all summary-equipment"><dt>Equipamento</dt><dd>{{ data.equipment }}</dd></div>
+<div><dt>Retirada</dt><dd>{{ data.starts_at|date:'d/m/Y · H:i' }}</dd></div><div><dt>Devolução</dt><dd>{{ data.ends_at|date:'d/m/Y · H:i' }}</dd></div>
+<div class="span-all"><dt>Onde retirar</dt><dd>{{ data.equipment.pickup_location }}</dd></div><div class="span-all"><dt>Finalidade</dt><dd>{{ data.purpose }}</dd></div>
+<div class="span-all"><dt>Local de utilização</dt><dd>{{ data.usage_location }}</dd></div><div><dt>Ramal</dt><dd>{{ data.contact_extension }}</dd></div>
+{% if data.accessories_display %}<div class="span-all"><dt>Acessórios solicitados</dt><dd>{{ data.accessories_display }}</dd></div>{% endif %}
+{% if data.notes %}<div class="span-all"><dt>Observações</dt><dd>{{ data.notes }}</dd></div>{% endif %}
+{% if data.user %}<div><dt>Responsável</dt><dd>{{ data.user.display_name }}</dd></div>{% endif %}
+{% if data.reason %}<div class="span-all"><dt>Justificativa administrativa</dt><dd>{{ data.reason }}</dd></div>{% endif %}</dl>
+<form method="post">{% csrf_token %}{% for field in form %}{{ field.as_hidden }}{% endfor %}<div class="form-actions"><button class="button" name="confirm" value="yes">{% if editing %}Confirmar alteração{% else %}Confirmar reserva{% endif %} ✓</button><button class="button secondary" name="back" value="yes">Voltar aos dados</button></div></form>
+{% else %}
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+<div class="field-pair booking-equipment-line"><div>{{ form.equipment.as_field_group }}</div><div>{{ form.contact_extension.as_field_group }}</div></div>
+<div class="field-pair">
+  <fieldset class="reservation-period">
+    <legend>{{ form.starts_at.label }}</legend>
+    {{ form.starts_at }}
+    {{ form.starts_at.errors }}
+  </fieldset>
+  <fieldset class="reservation-period">
+    <legend>{{ form.ends_at.label }}</legend>
+    {{ form.ends_at }}
+    {{ form.ends_at.errors }}
+  </fieldset>
+</div>
+<div class="field-pair booking-purpose-location"><div>{{ form.purpose.as_field_group }}</div><div>{{ form.usage_location.as_field_group }}</div></div>
+<fieldset class="booking-accessories"><legend>Acessórios <span>(opcional)</span></legend>
+<div class="accessory-options">{{ form.accessory_hdmi.as_field_group }}{{ form.accessory_mouse.as_field_group }}{{ form.accessory_other.as_field_group }}</div>
+<div data-accessory-details>{{ form.accessory_details.as_field_group }}</div>
+</fieldset>
+<details class="optional-notes" {% if form.notes.value or form.notes.errors %}open{% endif %}><summary>Adicionar observações (opcional)</summary><div>{{ form.notes.as_field_group }}</div></details>
+{% if user.is_staff %}{% if form.user %}<div class="form-field">{{ form.user.as_field_group }}</div>{% endif %}<div class="form-field">{{ form.reason.as_field_group }}</div>{% endif %}
+<div class="form-actions"><button class="button">Conferir reserva →</button><a href="{% url 'calendar' %}">Ver disponibilidade</a></div>
+</form>
+{% endif %}
+</section>
+<p class="reservation-footnote">A retirada e a devolução são feitas com a <strong>equipe de TI</strong>.</p>
+</div>
+{% endblock %}

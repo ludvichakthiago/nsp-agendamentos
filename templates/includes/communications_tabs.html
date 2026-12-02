@@ -1,0 +1,5 @@
+<nav class="section-tabs" aria-label="Central de avisos">
+<a href="{% url 'communications' %}" {% if request.resolver_match.url_name == 'communications' %}aria-current="page"{% endif %}>Visão geral</a>
+<a href="{% url 'notifications' %}" {% if request.resolver_match.url_name == 'notifications' %}aria-current="page"{% endif %}>Notificações</a>
+<a href="{% url 'slack_test' %}" {% if request.resolver_match.url_name == 'slack_test' %}aria-current="page"{% endif %}>Teste do Slack</a>
+</nav>

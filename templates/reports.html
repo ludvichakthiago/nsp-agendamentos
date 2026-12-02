@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Relatórios · NSP{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ADMINISTRAÇÃO · TI</span><h1>Relatórios</h1><p>Consulte e exporte o histórico de reservas dos equipamentos.</p></div>{% if report_valid %}<a class="button" href="?{{ filter_query }}&amp;export=csv">↓ Baixar CSV</a>{% endif %}</div>
+<form method="get" class="panel filter-form report-filters">
+  {% if form.non_field_errors %}<div class="report-filter-errors">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}<div>{{ field.as_field_group }}</div>{% endfor %}
+  <div class="filter-actions"><button class="button">Gerar relatório</button><a href="{% url 'reports' %}">Limpar filtros</a></div>
+</form>
+{% if report_valid %}
+<p class="help">Período de {{ form.cleaned_data.start|date:'d/m/Y' }} a {{ form.cleaned_data.end|date:'d/m/Y' }}, considerando a <strong>retirada prevista</strong>. Os resumos e o CSV incluem todos os resultados filtrados.</p>
+<section class="metrics report-metrics" aria-label="Resumo do relatório">
+  <div class="metric"><span>Total de reservas</span><strong>{{ totals.total }}</strong></div>
+  <div class="metric"><span>Concluídas</span><strong>{{ totals.completed }}</strong></div>
+  <div class="metric"><span>Em uso</span><strong>{{ totals.in_use }}</strong></div>
+  <div class="metric"><span>Em atraso agora</span><strong>{{ totals.overdue }}</strong></div>
+</section>
+<section class="panel report-panel"><div class="section-heading"><h2>Por equipamento</h2></div>
+<div class="table-scroll" role="region" aria-label="Resumo por equipamento" tabindex="0"><table>
+  <thead><tr><th scope="col">Equipamento</th><th scope="col">Patrimônio</th><th scope="col">Reservas</th><th scope="col">Concluídas</th><th scope="col">Em uso</th><th scope="col">Em atraso agora</th></tr></thead>
+  <tbody>{% for item in by_equipment %}<tr><td>{{ item.equipment__name }}</td><td>{{ item.equipment__asset_tag }}</td><td>{{ item.total }}</td><td>{{ item.completed }}</td><td>{{ item.in_use }}</td><td>{{ item.overdue }}</td></tr>{% empty %}<tr><td colspan="6" class="empty">Nenhuma reserva encontrada com esses filtros. Tente outro período ou equipamento.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<section class="panel report-panel"><div class="section-heading"><h2>Reservas <span class="count">{{ page.paginator.count }}</span></h2><span class="muted">Retiradas mais recentes primeiro</span></div>
+<div class="table-scroll" role="region" aria-label="Reservas do relatório" tabindex="0"><table>
+  <thead><tr><th scope="col">Reserva</th><th scope="col">Equipamento</th><th scope="col">Responsável</th><th scope="col">Retirada prevista</th><th scope="col">Devolução prevista</th><th scope="col">Status</th></tr></thead>
+  <tbody>{% for item in page %}<tr>
+    <td><a href="{% url 'reservation_detail' item.pk %}">{{ item.number }}</a></td>
+    <td>{{ item.equipment.name }}<small>Patrimônio {{ item.equipment.asset_tag }}</small></td>
+    <td>{{ item.responsible_name }}<small>{{ item.department|default:'Departamento não informado' }}</small></td>
+    <td>{{ item.starts_at|date:'d/m/Y H:i' }}{% if item.checked_out_at %}<small>Efetiva: {{ item.checked_out_at|date:'d/m/Y H:i' }}</small>{% endif %}</td>
+    <td>{{ item.ends_at|date:'d/m/Y H:i' }}{% if item.returned_at %}<small>Efetiva: {{ item.returned_at|date:'d/m/Y H:i' }}</small>{% endif %}</td>
+    <td><span class="badge {{ item.status }}">{{ item.get_status_display }}</span>{% if item.overdue %}<small class="text-danger">Em atraso</small>{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="6" class="empty">Nenhuma reserva encontrada.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<div class="pagination">{% if page.has_previous %}<a href="?{{ filter_query }}&amp;page={{ page.previous_page_number }}">← Anterior</a>{% endif %}<span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{{ filter_query }}&amp;page={{ page.next_page_number }}">Próxima →</a>{% endif %}</div>
+{% else %}<div class="message error" role="alert">Corrija os filtros indicados para gerar ou exportar o relatório.</div>{% endif %}
+{% endblock %}

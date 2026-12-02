@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block content %}
+<a class="back-link" href="{% url 'reservation_detail' reservation_id %}">← Voltar à reserva</a>
+<div class="page-heading"><div><span class="eyebrow">TERMO DE EMPRÉSTIMO</span><h1>Enviar para impressão</h1><p>{{ term.snapshot.reservation }} · {{ term.snapshot.equipment }}</p></div></div>
+<section class="panel form-panel narrow">
+<p>Confira a impressora e a fila antes de continuar. Se um envio anterior ficou sem confirmação, ele pode já ter sido recebido: repetir pode gerar outra cópia.</p>
+<p>Será impresso o termo original da retirada, com os mesmos dados e responsável técnico.</p>
+<form method="post">{% csrf_token %}{{ form.as_div }}<button class="button">Enviar termo à impressora</button></form>
+</section>{% endblock %}

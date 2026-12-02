@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR" data-account="{% if user.is_staff %}ti{% else %}standard{% endif %}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1D2E4F"><script src="{% static 'theme.js' %}?v={{ asset_version }}"></script><title>{% block title %}NSP · Agendamentos{% endblock %}</title><link rel="icon" type="image/png" href="{% static 'images/brand-symbol.svg' %}?v={{ asset_version }}-central-1"><link rel="stylesheet" href="{% static 'app.css' %}?v={{ asset_version }}"><link rel="stylesheet" href="{% static 'hnsp.css' %}?v={{ asset_version }}"><link rel="stylesheet" href="{% static 'dark.css' %}?v={{ asset_version }}">{% if user.is_staff %}<link rel="stylesheet" href="{% static 'ti-dark.css' %}?v={{ asset_version }}">{% endif %}<script src="{% static 'app.js' %}?v={{ asset_version }}" defer></script><link rel="stylesheet" href="{% static 'motion.css' %}?v={{ asset_version }}"><script src="{% static 'motion.js' %}?v={{ asset_version }}" defer></script>{% block head %}{% endblock %}</head>
+<body{% if user.is_staff %} data-ui-motion="ti"{% elif user.is_authenticated %} data-ui-motion="user"{% else %} data-ui-motion="login"{% endif %}><a class="skip" href="#main">Ir para o conteúdo</a>
+{% if user.is_authenticated %}
+<aside class="sidebar"><a href="{% url 'dashboard' %}" class="brand">{% include 'includes/brand.html' with symbol_only=True %}</a>
+<div class="sidebar-scroll"><p class="nav-caption">ESPAÇO DE TRABALHO</p><nav aria-label="Navegação principal">
+<a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}><span aria-hidden="true">◫</span> Início</a>
+<a href="{% url 'calendar' %}" {% if request.resolver_match.url_name == 'calendar' %}aria-current="page"{% endif %}><span aria-hidden="true">▦</span> Disponibilidade</a>
+<a href="{% url 'reservations' %}" {% if request.resolver_match.url_name == 'reservations' %}aria-current="page"{% endif %}><span aria-hidden="true">≡</span> {% if user.is_staff %}Todas as reservas{% else %}Minhas reservas{% endif %}</a>
+{% if user.is_staff %}<p class="nav-caption">ADMINISTRAÇÃO · TI</p>
+<a href="{% url 'equipment_list' %}" {% if request.resolver_match.url_name == 'equipment_list' or request.resolver_match.url_name == 'maintenance' or request.resolver_match.url_name == 'equipment_create' or request.resolver_match.url_name == 'equipment_edit' or request.resolver_match.url_name == 'maintenance_release' %}aria-current="page"{% endif %}><span aria-hidden="true">▱</span> Equipamentos</a>
+<a href="{% url 'reports' %}" {% if request.resolver_match.url_name == 'reports' %}aria-current="page"{% endif %}><span aria-hidden="true">▤</span> Relatórios</a>
+<a href="{% url 'communications' %}" {% if request.resolver_match.url_name == 'communications' or request.resolver_match.url_name == 'notifications' or request.resolver_match.url_name == 'slack_test' or request.resolver_match.url_name == 'notification_retry' %}aria-current="page"{% endif %}><span aria-hidden="true">♧</span> Central de avisos</a>
+<a href="{% url 'audit' %}"><span aria-hidden="true">↺</span> Histórico de alterações</a>{% endif %}</nav></div>
+<div class="sidebar-bottom">{% if user.is_staff %}{% include 'includes/team_presence.html' %}{% endif %}<div class="sidebar-foot">{% include 'includes/avatar.html' %}{% if user.is_staff %}<a class="profile-link" href="{% url 'profile' %}" aria-label="Abrir meu perfil" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>{% endif %}<div><strong>{{ user.display_name }}</strong><small>{% if user.is_staff %}Administrador · TI{% else %}Conta corporativa{% endif %}</small></div>{% if user.is_staff %}</a>{% endif %}</div></div>
+</aside><div class="workspace"><header class="topbar"><span>NSP Agendamentos</span><div class="topbar-actions">{% include 'includes/theme_toggle.html' %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="theme-toggle topbar-logout" type="submit" aria-label="Sair da conta"><span aria-hidden="true">↗</span> Sair</button></form></div></header>
+{% else %}<div class="public-workspace"><div class="appearance-toolbar">{% include 'includes/theme_toggle.html' %}</div>{% endif %}
+<main id="main" tabindex="-1">
+{% if demo_mode %}<div class="environment"><strong>Demonstração</strong> · Dados de teste. {% if not external_send %}Nenhuma mensagem real será enviada.{% endif %}</div>{% endif %}
+{% if messages %}<div aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+{% if user.is_authenticated and user.is_staff %}<script src="{% static 'presence.js' %}?v={{ asset_version }}" defer></script>{% endif %}
+</main></div>
+{% block footer %}{% endblock %}</body></html>

@@ -1,0 +1,1 @@
+{% if user.is_staff and user.avatar %}<img class="avatar avatar-photo" src="{% url 'profile_photo' %}?v={{ user.avatar_version }}" alt="Foto de {{ user.display_name }}" width="56" height="56">{% else %}<span class="avatar" aria-hidden="true">{{ user.display_name|first|upper }}</span>{% endif %}

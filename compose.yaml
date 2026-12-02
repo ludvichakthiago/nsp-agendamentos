@@ -1,0 +1,65 @@
+name: reserva
+x-app: &app
+  build: .
+  image: reserva-interna:local
+  env_file: .env
+  environment:
+    APP_ENV: production
+    AUTH_MODE: ldap
+    DATABASE_ENGINE: postgresql
+    POSTGRES_HOST: db
+    TRUST_PROXY_HTTPS: 'true'
+  restart: unless-stopped
+  volumes:
+    - ./deploy/ca:/app/ca:ro
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Defina POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: python manage.py migrate --noinput
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: python manage.py process_notifications
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  proxy:
+    image: nginx:stable-alpine
+    ports:
+      - '443:443'
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/tls:/etc/nginx/tls:ro
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  database:

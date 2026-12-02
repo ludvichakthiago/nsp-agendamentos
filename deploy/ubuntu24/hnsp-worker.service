@@ -1,0 +1,25 @@
+[Unit]
+Description=HNSP - Processador de notificacoes persistentes
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=hnsp
+Group=hnsp
+WorkingDirectory=/opt/hnsp
+Environment=DJANGO_SETTINGS_MODULE=config.settings
+Environment=HNSP_ENV_FILE=/etc/hnsp/hnsp.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/hnsp/.venv/bin/python /opt/hnsp/manage.py process_notifications
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

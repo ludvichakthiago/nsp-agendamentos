@@ -1,0 +1,16 @@
+.checkout-print-dialog { padding:0; border:1px solid var(--line); border-radius:22px; width:min(510px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); color:var(--ink); background:var(--white); box-shadow:0 26px 90px #0005; overflow:auto; }
+.checkout-print-dialog::backdrop { background:#061126a6; backdrop-filter:blur(5px); }
+.print-dialog-accent { height:5px; background:linear-gradient(to right,#48BDFF 0 25%,#345BF4 25% 50%,#1BDED0 50% 75%,#FED176 75%); }
+.print-dialog-body { padding:30px; }
+.print-dialog-icon { display:flex; width:52px; height:52px; align-items:center; justify-content:center; font-size:30px; border-radius:16px; color:#345BF4; background:var(--surface-blue); margin-bottom:20px; }
+.print-dialog-body h2 { margin:10px 0 12px; font-size:25px; }
+.print-dialog-body p { color:var(--muted); line-height:1.65; }
+.print-dialog-equipment { border:1px solid var(--line); background:var(--paper); border-radius:12px; padding:14px; display:grid; gap:5px; margin:20px 0; }
+.print-dialog-equipment span { font-size:12px; color:var(--muted); }
+.print-dialog-actions { display:grid; gap:10px; }
+.print-dialog-actions .button { width:100%; justify-content:center; }
+.print-dialog-actions button:disabled { opacity:.45; cursor:not-allowed; }
+.print-dialog-back { border:0; background:none; color:var(--muted); padding:8px; cursor:pointer; }
+.print-configuration-note { border-left:3px solid #E5A444; padding-left:12px; font-size:13px; }
+.booking-extension { max-width:230px; }
+@media (prefers-reduced-motion:no-preference) { .checkout-print-dialog::backdrop { animation:print-backdrop-in 220ms ease; } @keyframes print-backdrop-in { from { background:transparent; backdrop-filter:blur(0); } } }

@@ -1,0 +1,42 @@
+/* Preto e grafite exclusivos da TI. Os detalhes preservam a paleta NSP. */
+html[data-account=ti][data-theme=dark] {
+  --paper:#080808;
+  --white:#161616;
+  --ink:#F2F2F2;
+  --muted:#B5B5B5;
+  --line:#303030;
+  --surface-blue:#202020;
+}
+html[data-account=ti][data-theme=dark] :is(body, .workspace, #main) { background:#080808; }
+html[data-account=ti][data-theme=dark] .sidebar { background:#101010; border-right:1px solid #292929; }
+html[data-account=ti][data-theme=dark] .topbar { background:#111111; border-color:#292929; }
+html[data-account=ti][data-theme=dark] :is(.panel, .equipment-card, .metrics .metric, .team-profile-card, .crop-dialog) { background:#161616; border-color:#303030; color:var(--ink); }
+html[data-account=ti][data-theme=dark] .metrics .metric:nth-child(4n+1) { border-top-color:#345BF4; }
+html[data-account=ti][data-theme=dark] .metrics .metric:nth-child(4n+2) { border-top-color:#48BDFF; }
+html[data-account=ti][data-theme=dark] .metrics .metric:nth-child(4n+3) { border-top-color:#1BDED0; }
+html[data-account=ti][data-theme=dark] .metrics .metric:nth-child(4n+4) { border-top-color:#FED176; }
+html[data-account=ti][data-theme=dark] .metrics .metric > span { color:#B5B5B5; }
+html[data-account=ti][data-theme=dark] .metrics .metric > strong { color:#F2F2F2; }
+html[data-account=ti][data-theme=dark] .sidebar nav a[aria-current=page] { background:#242424; box-shadow:inset 3px 0 #1BDED0; color:#FFF; }
+html[data-account=ti][data-theme=dark] :is(.sidebar nav a:hover, .team-member:hover, .team-member:focus-visible) { background:#212121; }
+html[data-account=ti][data-theme=dark] .equipment-art { background:linear-gradient(135deg,#1C1C1C,#101010); }
+html[data-account=ti][data-theme=dark] .equipment-art.projector { background:linear-gradient(135deg,#202020,#121212); }
+html[data-account=ti][data-theme=dark] .equipment-card:hover { border-color:#345BF4; box-shadow:0 8px 24px #0003; }
+html[data-account=ti][data-theme=dark] .reservation-row:hover { background:#202020; }
+html[data-account=ti][data-theme=dark] :is(.date-block, .count, .view-switch, .summary-equipment, pre) { background:#222222; border-color:#363636; }
+html[data-account=ti][data-theme=dark] :is(th, .weekday, .time-header) { background:#1B1B1B; }
+html[data-account=ti][data-theme=dark] :is(.hour-label, .day-cell.outside) { background:#121212; }
+html[data-account=ti][data-theme=dark] .day-cell.today { background:#232323; }
+html[data-account=ti][data-theme=dark] :is(.form-panel input:not([type=checkbox]):not([type=hidden]), .form-panel select, .form-panel textarea, .filter-form input, .filter-form select, .calendar-filters select) { background:#0E0E0E; border-color:#464646; color:var(--ink); }
+html[data-account=ti][data-theme=dark] :is(input:disabled, select:disabled) { background:#252525 !important; color:#C2C2C2 !important; }
+html[data-account=ti][data-theme=dark] :is(.theme-toggle, .icon-button, .button.secondary) { background:#202020; border-color:#3A3A3A; color:#EEEEEE; }
+html[data-account=ti][data-theme=dark] :is(.theme-toggle:hover, .icon-button:hover, .button.secondary:hover) { background:#2B2B2B; border-color:#505050; }
+html[data-account=ti][data-theme=dark] .team-card-cover { background:linear-gradient(120deg,#171717,#242424); }
+html[data-account=ti][data-theme=dark] .profile-cover { background:linear-gradient(120deg,#111111,#242424 65%,#1D2E4F); }
+html[data-account=ti][data-theme=dark] .metrics-toggle { background:#161616; border-color:#383838; }
+html[data-account=ti][data-theme=dark] .metrics-toggle:hover { background:#222222; border-color:#345BF4; }
+
+html[data-account=ti][data-theme=dark] .calendar-event { background:#1B2130; border-color:#6684FF; }
+html[data-account=ti][data-theme=dark] .calendar-event.maintenance { background:#2C251A; border-color:#E5A444; }
+
+html[data-account=ti][data-theme=dark] .equipment-grid > .equipment-card { border-top-color:var(--equipment-accent); }

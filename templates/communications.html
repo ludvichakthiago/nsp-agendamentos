@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Central de avisos · NSP{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ADMINISTRAÇÃO · TI</span><h1>Central de avisos</h1><p>Acompanhe as entregas e confira a integração com o Slack.</p></div></div>
+{% include 'includes/communications_tabs.html' %}
+<div class="two-columns">
+<section class="panel form-panel"><h2>Notificações</h2><p>Consulte confirmações, lembretes e falhas de entrega por canal.</p><a class="button" href="{% url 'notifications' %}">Ver notificações</a></section>
+<section class="panel form-panel"><h2>Teste do Slack</h2><p>Escreva uma mensagem e confirme o envio manual ao canal da TI.</p><a class="button secondary" href="{% url 'slack_test' %}">Abrir teste do Slack</a></section>
+</div>
+{% endblock %}

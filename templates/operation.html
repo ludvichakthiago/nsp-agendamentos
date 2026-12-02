@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% load static %}
+{% block head %}{% if checkout %}<link rel="stylesheet" href="{% static 'checkout-print.css' %}?v={{ asset_version }}"><script src="{% static 'checkout-print.js' %}?v={{ asset_version }}" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'reservation_detail' reservation.pk %}">← Voltar à reserva</a>
+<div class="page-heading"><div><span class="eyebrow">{{ reservation.number }}</span><h1>{{ title }}</h1><p>{{ reservation.equipment.name }} · {{ reservation.starts_at|date:'d/m/Y H:i' }} até {{ reservation.ends_at|date:'d/m/Y H:i' }}</p></div></div>
+<section class="panel form-panel narrow"><p>Confira a reserva antes de confirmar. A operação ficará registrada no histórico.</p>
+{% if early_checkout %}<div class="environment"><strong>Retirada antecipada</strong> · Informe a justificativa. A reserva será ajustada automaticamente para o horário desta operação, sem alterar a devolução prevista.</div>{% endif %}
+<form method="post" {% if checkout %}data-checkout-form{% endif %}>{% csrf_token %}
+{{ form.non_field_errors }}{% for field in form.hidden_fields %}{{ field }}{{ field.errors }}{% endfor %}
+{% for field in form.visible_fields %}{% if field.name != 'print_term' %}<div>{{ field.as_field_group }}</div>{% endif %}{% endfor %}
+{% if checkout %}<div data-print-fallback>{{ form.print_term.as_field_group }}</div>{% endif %}
+<button class="button" type="submit">{{ title }}</button></form></section>
+{% if checkout %}
+<dialog class="checkout-print-dialog" data-print-dialog aria-labelledby="print-heading" aria-describedby="print-description">
+  <div class="print-dialog-accent" aria-hidden="true"></div>
+  <div class="print-dialog-body">
+    <span class="print-dialog-icon" aria-hidden="true">▤</span>
+    <span class="eyebrow">TERMO DE EMPRÉSTIMO</span>
+    <h2 id="print-heading">Imprimir o termo agora?</h2>
+    <p id="print-description">Ao registrar a retirada, o termo será preenchido com os dados da reserva e seu nome como responsável da TI. As assinaturas ficam em branco.</p>
+    <div class="print-dialog-equipment"><strong>{{ reservation.equipment.name }}</strong><span>{{ reservation.number }} · Patrimônio {{ reservation.equipment.asset_tag }}</span></div>
+    {% if not print_enabled %}<p class="print-configuration-note">A impressão automática ainda não está habilitada. Você pode registrar a retirada e baixar o termo em PDF.</p>{% endif %}
+    <div class="print-dialog-actions">
+      <button type="button" class="button" data-print-choice="yes" {% if not print_enabled %}disabled{% endif %}>Sim, registrar e imprimir</button>
+      <button type="button" class="button secondary" data-print-choice="no">Registrar sem imprimir</button>
+      <button type="button" class="print-dialog-back" data-print-cancel>Voltar</button>
+    </div>
+  </div>
+</dialog>
+{% endif %}
+{% endblock %}

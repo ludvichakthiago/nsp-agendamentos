@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">{% if user.is_staff %}PAINEL DA TI{% else %}EQUIPAMENTOS NSP{% endif %}</span>
+  <h1>{% if user.is_staff %}Olá, {{ user.display_name }}.{% else %}O que você precisa reservar?{% endif %}</h1>
+  <p>{% if user.is_staff %}Acompanhe reservas, retiradas e devoluções.{% else %}Escolha o equipamento, informe o período e confirme.{% endif %}</p></div>
+  {% if user.is_staff %}<a class="button" href="{% url 'reservation_create' %}">＋ Nova reserva</a>{% else %}<a class="button secondary" href="{% url 'calendar' %}"><span aria-hidden="true">▦</span> Ver disponibilidade</a>{% endif %}
+</div>
+{% if user.is_staff %}
+<section class="metrics" aria-label="Indicadores principais">{% for label,value in metrics|slice:':4' %}<div class="metric"><span>{{ label }}</span><strong>{{ value|stringformat:'02d' }}</strong></div>{% endfor %}</section>
+<div class="extra-metrics" data-expand-metrics>
+  <div class="metrics-reveal" id="extra-dashboard-metrics"><div class="metrics-clip">
+    <section class="metrics" aria-label="Indicadores complementares">{% for label,value in metrics|slice:'4:' %}<div class="metric"><span>{{ label }}</span><strong>{{ value|stringformat:'02d' }}</strong></div>{% endfor %}</section>
+  </div></div>
+  <button class="metrics-toggle" type="button" aria-expanded="false" aria-controls="extra-dashboard-metrics" hidden><span data-metrics-label>Ver mais</span><span class="metrics-chevron" aria-hidden="true">⌄</span></button>
+</div>
+<p class="help">Disponibilidade física considera empréstimos abertos e manutenção atual. Consulte a agenda para períodos futuros.</p>
+<div class="two-columns">
+<section class="panel"><div class="section-heading"><h2>Próximas retiradas</h2><a href="{% url 'reservations' %}?status=confirmed">Ver todas →</a></div>{% include 'includes/reservation_rows.html' with rows=pickups %}</section>
+<section class="panel"><div class="section-heading"><h2>Devoluções em aberto</h2><a href="{% url 'reservations' %}?status=in_use">Ver todas →</a></div>{% include 'includes/reservation_rows.html' with rows=returns %}</section>
+</div>
+<div class="section-heading standalone"><h2>Equipamentos</h2><a href="{% url 'equipment_list' %}">Gerenciar →</a></div>
+{% include 'includes/equipment_catalog.html' %}
+{% else %}
+{% if in_use %}<section class="panel in-use-panel"><div class="section-heading"><h2>Com você agora</h2><span class="muted">Confira o prazo de devolução</span></div>{% include 'includes/reservation_rows.html' with rows=in_use %}</section>{% endif %}
+{% include 'includes/equipment_catalog.html' %}
+<section class="panel upcoming-panel"><div class="section-heading"><h2>Minhas próximas reservas <span class="count">{{ own_count }}</span></h2><a href="{% url 'reservations' %}">Ver histórico →</a></div>
+{% if upcoming %}{% include 'includes/reservation_rows.html' with rows=upcoming %}{% else %}<div class="empty compact-empty">Você ainda não tem reservas. Escolha um equipamento acima para começar.</div>{% endif %}</section>
+<div class="pickup-note"><span aria-hidden="true">ⓘ</span> Retire e devolva o equipamento com a equipe de TI, nos horários da sua reserva.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Meu perfil · NSP{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'profile-media.css' %}?v={{ asset_version }}"><script src="{% static 'profile-media.js' %}?v={{ asset_version }}" defer></script>{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ADMINISTRAÇÃO · TI</span><h1>Meu perfil</h1><p>Confira os dados da sua conta e seu acesso à aplicação.</p></div><a href="{% url 'dashboard' %}">Voltar ao início</a></div>
+<section class="panel form-panel profile-panel" aria-labelledby="profile-heading">
+  <div class="profile-cover"><img class="profile-cover-image" {% if user.banner %}src="{% url 'profile_banner' %}?v={{ user.banner_version }}"{% else %}hidden{% endif %} alt="Seu banner de perfil"></div>
+  <div class="profile-content">
+  <div class="profile-heading">{% include 'includes/avatar.html' %}<div><h2 id="profile-heading">{{ user.display_name }}</h2><span class="badge">Administrador · TI</span></div></div>
+  <p class="profile-media-feedback" role="status"></p>
+  <form method="post" enctype="multipart/form-data" class="profile-editor" data-profile-media>
+    {% csrf_token %}{{ form.non_field_errors }}
+    {% for field in form %}<div>{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}
+    <button type="submit" class="button">Salvar perfil</button>
+  </form>
+  <h2 class="profile-directory-title">Dados corporativos</h2>
+  <dl class="detail-grid">
+    <div><dt>Nome completo</dt><dd>{{ user.get_full_name|default:user.username }}</dd></div>
+    <div><dt>Login</dt><dd>{{ user.username }}</dd></div>
+    <div><dt>E-mail corporativo</dt><dd>{{ user.email|default:'Não informado' }}</dd></div>
+    <div><dt>Departamento</dt><dd>{{ user.department|default:'Não informado' }}</dd></div>
+    <div><dt>Tipo de acesso</dt><dd>{% if demo_mode %}Conta demonstrativa{% else %}Conta corporativa{% endif %}</dd></div>
+  </dl>
+  <p class="profile-note">A foto e o nome de exibição são preferências desta aplicação e ficam visíveis para os demais integrantes da TI na lista da equipe. {% if demo_mode %}Esta conta é fictícia e existe somente no ambiente demonstrativo.{% else %}Os dados corporativos e as permissões são gerenciados pelo AD. Para corrigi-los, solicite a atualização à equipe responsável.{% endif %}</p>
+  </div>
+</section>
+<dialog class="crop-dialog" aria-labelledby="crop-title">
+<h2 id="crop-title">Ajustar imagem</h2><p>Arraste a imagem para posicionar. Use o zoom para aproximar. As setas do teclado também movem o recorte.</p>
+<canvas class="crop-canvas" width="512" height="512" tabindex="0" aria-label="Área de recorte. Use as setas para mover a imagem."></canvas>
+<label for="crop-zoom">Zoom</label><input id="crop-zoom" type="range" min="1" max="4" step="0.01" value="1">
+<p class="crop-status" role="status"></p><div class="crop-actions"><button type="button" class="button secondary" data-crop-cancel>Cancelar</button><button type="button" class="button secondary" data-crop-center>Centralizar</button><button type="button" class="button" data-crop-apply>Usar recorte</button></div>
+</dialog>
+{% endblock %}

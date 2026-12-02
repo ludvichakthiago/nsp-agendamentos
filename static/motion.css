@@ -1,0 +1,31 @@
+/* Movimento compartilhado entre entrada, TI e colaborador. */
+body[data-ui-motion] :is(.button, .icon-button, .theme-toggle, .metrics-toggle, .day-booking-button) {
+  transition:background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+body[data-ui-motion] :is(.button, .metrics-toggle):hover:not(:disabled):not([aria-disabled=true]) { transform:translateY(-1px); }
+body[data-ui-motion] :is(.button, .metrics-toggle):active { transform:translateY(0); }
+body[data-ui-motion]:not([data-ui-motion=login]) :is(.sidebar nav a, .team-member, .view-switch button, .catalog-tabs a, tbody tr) {
+  transition:background-color 180ms ease, border-color 180ms ease, color 160ms ease;
+}
+body[data-ui-motion] :is(input, select, textarea) { transition:border-color 150ms ease, box-shadow 180ms ease; }
+body[data-ui-motion]:not([data-ui-motion=login]) .motion-details-clip { overflow:hidden; }
+body[data-ui-motion]:not([data-ui-motion=login]) .metrics-reveal { transition:grid-template-rows 340ms cubic-bezier(.22,.7,.25,1), opacity 260ms ease; }
+body[data-ui-motion=login] .login-card .submitting::after {
+  content:''; display:inline-block; width:13px; height:13px; margin-left:8px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:nsp-wait 700ms linear infinite;
+}
+@keyframes nsp-wait { to { transform:rotate(360deg); } }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  /* Espaco de pintura nos dois niveis rolaveis, sem mudar a largura dos links. */
+  body[data-ui-motion]:not([data-ui-motion=login]) .sidebar-scroll,
+  body[data-ui-motion]:not([data-ui-motion=login]) .sidebar nav { padding:6px; margin:-6px; }
+  body[data-ui-motion]:not([data-ui-motion=login]) .sidebar nav > a {
+    position:relative;
+    transform-origin:center center;
+    transition:transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  body[data-ui-motion]:not([data-ui-motion=login]) .sidebar nav > a:hover { transform:scale(1.025); z-index:1; }
+  body[data-ui-motion]:not([data-ui-motion=login]) .sidebar nav > a:active { transform:scale(1.01); }
+}
+@media (prefers-reduced-motion:reduce) {
+  body[data-ui-motion] *, body[data-ui-motion] *::before, body[data-ui-motion] *::after { animation:none !important; transition:none !important; }
+}
